@@ -1,3 +1,16 @@
+# MKDSrust-Couch
+
+**Experimental couch multiplayer fork of [MKDSrust](https://github.com/CameronStorer/MKDSrust) by Cameron Storer.** One local window, split-screen for 2–4 players, shared map, guest sound effects, adjustable zoom and rear-view camera. Several features are still experimental, notably four-player synchronization and extended visibility. Requires your own USA revision 0 cartridge dump; source only, no game data or binaries.
+
+- [Couch setup, controls and feature status](docs/COUCH.md)
+- [Development history](docs/COUCH-CHANGELOG.md)
+- [Credits and licenses](docs/COUCH-CREDITS.md)
+- [Validation checklist](docs/COUCH-TESTING.md)
+
+The original upstream README follows, preserved for attribution and reference. Its standard launcher instructions describe **upstream**, not the couch-specific build workflow.
+
+---
+
 <p align="center">
   <img src="assets/branding/logo.png" alt="MKDSrust" width="640" />
 </p>

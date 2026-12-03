@@ -1242,6 +1242,33 @@ fn run() -> Result<ExitCode, String> {
         }
         eprintln!("mkds_gen: ARM9 discovery round {round}: {} functions gained entry points, {} gap functions, {ov_now} overlay gap functions", changed.len(), gap_funcs.len());
     }
+    // MKDS_COUCH_V13: known missing mission 1-2 entry, verified against ROM bytes.
+    {
+        let seg = "ov9_001";
+        let pc = 0x0218_13d4u32;
+        let (base, data) = images.get(seg).ok_or("Mission fix: ov9_001 missing")?;
+        let img = lift::Image::new(*base, data);
+        // Verify a digest of the local cartridge bytes, rather than shipping ARM instructions.
+        let mut signature = Vec::with_capacity(28);
+        for i in 0..7 {
+            let word = img.read32(pc + i * 4).ok_or("Mission fix: truncated veneer")?;
+            signature.extend_from_slice(&word.to_le_bytes());
+        }
+        if sha_hex(&signature) != "c1b4a12d440bd66222a001ef2e52ead2f65142149b2ec99cfe7ac3997db32ce6" {
+            return Err("Mission fix: unexpected ov9_001 veneer bytes; refusing to guess".into());
+        }
+        let already = pending.iter().any(|p| p.segment == seg && p.func.blocks.contains(&pc))
+            || ov_gap_funcs.get(seg).is_some_and(|fs| fs.values().any(|f| f.blocks.contains(&pc)));
+        if !already {
+            let f = lift::discover(&img, pc, Some((pc, pc + 20)), MAX_FUNCTION_INSTRUCTIONS)?;
+            if f.insts.len() != 5 || !f.undecoded.is_empty() || !f.blocks.contains(&pc) {
+                return Err("Mission fix: veneer did not lift cleanly".into());
+            }
+            ov_gap_funcs.entry(seg.to_string()).or_default().insert(pc, f);
+        }
+        spans.entry(seg.to_string()).or_default().push((pc, pc + 28));
+        eprintln!("[couch-mission] ov9_001 ARM entry 0x021813d4 verified and included");
+    }
     // ARM9 functions to raise: (segment, function, id, image segment; None = the fixed sections)
     let mut jobs: Vec<(String, &lift::Func, String, Option<String>)> = Vec::new();
     for p in &pending {
