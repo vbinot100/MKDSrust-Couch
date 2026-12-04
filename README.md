@@ -2,6 +2,28 @@
 
 **Experimental couch multiplayer fork of [MKDSrust](https://github.com/CameronStorer/MKDSrust) by Cameron Storer.** One local window, split-screen for 2–4 players, shared map, guest sound effects, adjustable zoom and rear-view camera. Several features are still experimental, notably four-player synchronization and extended visibility. Requires your own USA revision 0 cartridge dump; source only, no game data or binaries.
 
+## Steam Deck installer (experimental)
+
+In Desktop Mode, extract the full source archive and run `Install-MKDSrust-Couch.sh` (or open Konsole in the extracted folder and run `bash Install-MKDSrust-Couch.sh`). Choose your own clean AMCE revision 0 ROM and the display aspect ratio. The installer builds locally in a dedicated rootless Ubuntu Distrobox, without modifying SteamOS system packages. Steam shortcut registration is optional.
+
+**Public preview:** a separate installation on the maintainer’s Steam Deck completed successfully using the CLI installer, followed by Steam shortcut registration and a successful Gaming Mode gameplay test. The complete graphical workflow, a factory-clean Deck and exhaustive multiplayer/visibility testing remain unverified. See [installer guide](docs/COUCH-INSTALLER.md) and [guide en français](docs/COUCH-INSTALLER-FR.md).
+
+Download the full installer source archive from [GitHub Releases](https://github.com/vbinot100/MKDSrust-Couch/releases). No ROM or compiled game is included.
+
+## Split-screen gameplay on Steam Deck
+
+Real screenshots captured by the maintainer at 1280 × 800. The screenshots illustrate the local layouts; they are not performance benchmarks.
+
+**Four-player Shine Runners battle — shared central map**
+
+![Four-player split-screen battle with a central shared minimap](docs/screenshots/four-player-battle.webp)
+
+| Two-player race | Three-player race |
+| --- | --- |
+| ![Two-player horizontal split-screen, shared map on the right](docs/screenshots/two-player-race.webp) | ![Three-player split-screen, shared map in the fourth quadrant](docs/screenshots/three-player-race.webp) |
+
+[More screenshots: player selection, session lobby and camera settings](docs/screenshots/README.md).
+
 - [Couch setup, controls and feature status](docs/COUCH.md)
 - [Development history](docs/COUCH-CHANGELOG.md)
 - [Credits and licenses](docs/COUCH-CREDITS.md)
